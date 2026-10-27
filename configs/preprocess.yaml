@@ -1,0 +1,27 @@
+regions:
+  anglophone: ["US", "GB", "IE", "CA", "AU", "NZ", "JM"]
+  western_northern_europe: ["DE", "AT", "CH", "FR", "BE", "NL", "LU", "DK", "NO", "SE", "FI", "IS"]
+  southern_europe: ["ES", "IT", "PT", "GR", "MT", "CY"]
+  eastern_europe_central_asia: ["PL", "CZ", "SK", "HU", "RO", "BG", "RS", "HR", "SI", "BA", "MK", "AL", "MD", "UA", "BY", "RU", "LT", "LV", "EE", "GE", "AM", "AZ", "KZ", "UZ", "TM", "KG", "TJ"]
+  latin_america: ["MX", "GT", "HN", "SV", "NI", "CR", "PA", "CU", "DO", "PR", "HT", "CO", "VE", "EC", "PE", "BO", "CL", "AR", "UY", "PY", "BR"]
+  mena: ["AE", "SA", "KW", "QA", "BH", "OM", "YE", "IQ", "JO", "LB", "SY", "PS", "IL", "EG", "LY", "TN", "DZ", "MA", "SD", "DJ", "TR", "IR"]
+  south_asia: ["IN", "PK", "BD", "LK", "NP", "AF", "MV", "BT"]
+  east_asia: ["CN", "JP", "KR", "TW", "HK", "MO", "MN"]
+  southeast_asia: ["ID", "MY", "PH", "TH", "VN", "SG", "BN", "KH", "MM", "LA", "FJ"]
+  sub_saharan_africa: ["NG", "GH", "CI", "SN", "ML", "BF", "BJ", "TG", "CM", "ET", "SO", "KE", "UG", "TZ", "RW", "BI", "AO", "ZM", "ZW", "MW", "MZ", "NA", "BW", "ZA", "MU"]
+
+
+split:
+  seed: 42
+  fracs: {train: 0.70, val: 0.15, test: 0.15}
+
+balance:
+  seed: 42
+  test_names_per_region: 200
+  test_misspellings: 2000
+  train_names: natural   # natural or region_balanced (applies to train and val)
+
+perturb:
+  seed: 42
+  add_to_train_val: false   # true replaces part of Birkbeck in train/val with misspelled names
+  train_val_share: 0.5      # if true, share of train/val misspellings that become misspelled names
