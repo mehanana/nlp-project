@@ -1,1 +1,18 @@
+# Preprocessing
+pandas
+numpy
+pyyaml
+unidecode
 
+# Rule-based model
+nltk
+pyspellchecker
+pyenchant
+spacy
+
+# Neural models
+torch
+transformers
+
+# Visuals
+matplotlib
