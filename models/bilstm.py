@@ -127,12 +127,12 @@ def char_importance(model, token, vocab, device):
     model.eval()
     ids, lengths = encode_batch([token], vocab)
     n = int(lengths[0])
-    ids = np.repeat(ids, n + 1, axis=0)  # row 0 is the full token
+    ids = np.repeat(ids, n + 1, axis=0)  
     for i in range(n):
-        ids[i + 1, i] = 0  # 0 is the padding id, so the letter is blank
+        ids[i + 1, i] = 0  
     lengths = np.repeat(lengths, n + 1)
     p = torch.sigmoid(model(torch.from_numpy(ids).to(device), torch.from_numpy(lengths))).cpu().numpy()
-    # Positive score means the letter pushes the token toward "misspelling"
+    # Positive score means the letter pushes the token toward misspelling
     return p[0], p[0] - p[1:]
 
 
