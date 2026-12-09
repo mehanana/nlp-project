@@ -1,0 +1,2 @@
+model,device,n_tokens,seconds,ms_per_token
+bilstm,cpu,5989,0.11344995885156095,0.018943055410178822
