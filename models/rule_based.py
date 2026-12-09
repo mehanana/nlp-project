@@ -59,10 +59,19 @@ def predict(nearest, max_distance):
 
 if __name__ == "__main__":
     splits = load_splits()
-    train_names = splits["train"].loc[splits["train"]["label"] == 0, "token"].tolist()
+    # keep_default_na=False so names like "Nan" or "Null" aren't read as missing
+    all_names = pd.read_csv(PROJECT_ROOT / "data/interim/names_clean.csv",
+                            keep_default_na=False, na_values=[""])
+    # Western-only lexicon mimics a typical autocorrect dictionary
+    western = all_names.loc[all_names["region"].isin(["anglophone", "western_northern_europe"]), "token"].tolist()
+    lexicons = [
+        ("rule_based_english_only", None),
+        ("rule_based_western_names", western),
+        ("rule_based_all_names", all_names["token"].tolist()),
+    ]
     PRED_DIR.mkdir(parents=True, exist_ok=True)
 
-    for model, names in [("rule_based_english_only", None), ("rule_based", train_names)]:
+    for model, names in lexicons:
         print(f"\n{'=' * 20} {model} {'=' * 20}")
 
         # Pick the edit-distance cutoff with the best val F1
