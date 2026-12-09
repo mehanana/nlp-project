@@ -1,4 +1,4 @@
-# nlp-project
+# NLP Project: Whose Names Get Flagged? Measuring Regional Bias in Spellcheckers
 
 Final project for CS 4120.
 
