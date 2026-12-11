@@ -1,5 +1,7 @@
 data/raw/
-data/interim/
+# names_clean.csv is kept so models/rule_based.py can build its name dictionaries without the raw data
+data/interim/*
+!data/interim/names_clean.csv
 # Keep the final train/val/test splits in the repo so the models can run without the preprocessing steps
 data/processed/*
 !data/processed/final/

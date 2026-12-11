@@ -1,3 +1,8 @@
+# Evaluates prediction files in results/predictions against the test set.
+# For each model it prints and saves four tables to results/metrics: overall metrics,
+# metrics by misspelling source, real-name FPR by region, and name-typo recall by region.
+# Usage: python evaluation/metrics.py [prediction csvs]
+
 import sys
 from pathlib import Path
 
@@ -39,6 +44,7 @@ def load_predictions(path):
 
 
 def evaluate(df):
+    # df is the test set with a pred column; returns a dict of table name -> DataFrame
     names = df[df["label"] == 0]
     perturbed = df[df["source"] == "perturbed"]
     return {

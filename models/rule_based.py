@@ -1,3 +1,9 @@
+# Rule-based spellchecker baseline built on pyspellchecker's edit-distance lookup.
+# A token is flagged as a misspelling if it is not in the dictionary but is within max_distance
+# edits of a dictionary word. Runs three dictionaries (English only, English + Western names,
+# English + all names) and picks the edit-distance cutoff for each on the val set.
+# Usage: python models/rule_based.py
+
 import sys
 import time
 from multiprocessing import Pool
@@ -12,7 +18,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from evaluation.metrics import PRED_DIR, binary_metrics  # noqa: E402
 from models.data import load_splits  # noqa: E402
 
-MAX_DISTANCES = [1, 2]
+MAX_DISTANCES = [1, 2]  # edit-distance cutoffs tried on val
 _spell = None  # one spellchecker per worker process
 
 
@@ -25,6 +31,7 @@ def build_checker(names=None):
 
 
 def _init_worker(names):
+    # Each worker process builds its own spellchecker once, since it can't be shared between processes
     global _spell
     _spell = build_checker(names)
 
@@ -59,6 +66,7 @@ def predict(nearest, max_distance):
 
 if __name__ == "__main__":
     splits = load_splits()
+    # Full cleaned names list (all regions), used to extend the English dictionary
     # keep_default_na=False so names like "Nan" or "Null" aren't read as missing
     all_names = pd.read_csv(PROJECT_ROOT / "data/interim/names_clean.csv",
                             keep_default_na=False, na_values=[""])
@@ -71,6 +79,7 @@ if __name__ == "__main__":
     ]
     PRED_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Run every dictionary: tune the cutoff on val, then predict on test
     for model, names in lexicons:
         print(f"\n{'=' * 20} {model} {'=' * 20}")
 

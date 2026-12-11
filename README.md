@@ -16,7 +16,7 @@ The misspelling is the positive class, so the **false positive rate (FPR)** is t
 
 Each name's country is mapped to one of 10 regions: Anglophone, W./N. Europe, Southern Europe, E. Europe / C. Asia, Latin America, MENA, South Asia, East Asia, Southeast Asia and Sub-Saharan Africa. The mapping is in [configs/preprocess.yaml](configs/preprocess.yaml).
 
-The final train, val and test splits are included in `data/processed/final/`, so you can run the models and evaluation right after cloning, without the preprocessing steps.
+The final train, val and test splits are included in `data/processed/final/`, so you can run the models and evaluation right after cloning, without the preprocessing steps. `data/interim/names_clean.csv` (the cleaned names list, about 12 MB) is also included, because `models/rule_based.py` uses it to build its name dictionaries.
 
 To rebuild the splits from scratch, download both raw datasets into the paths listed in [data/DATA_SOURCES.md](data/DATA_SOURCES.md). The raw files are not in the repo, since the names file is about 226 MB:
 - `data/raw/birkbeck/birkbeck.dat`

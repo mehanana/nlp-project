@@ -1,3 +1,6 @@
+# Shared helpers for the models: load the train/val/test splits and turn tokens into
+# padded character-id arrays for the BiLSTM.
+
 from pathlib import Path
 
 import numpy as np
@@ -5,7 +8,7 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data/processed/final"
-PAD, UNK = 0, 1
+PAD, UNK = 0, 1  # reserved character ids
 
 
 def load_splits(data_dir=DATA_DIR):
@@ -21,9 +24,11 @@ class CharVocab:
         self.char_to_id = {c: i + 2 for i, c in enumerate(chars)}
 
     def __len__(self):
+        # Number of distinct ids, including PAD and UNK
         return len(self.char_to_id) + 2
 
     def encode(self, token):
+        # Token -> list of character ids
         return [self.char_to_id.get(c, UNK) for c in token.lower()]
 
 
@@ -38,6 +43,7 @@ def encode_batch(tokens, vocab):
 
 
 if __name__ == "__main__":
+    # Quick check: print split sizes and encode a few example tokens
     splits = load_splits()
     for split, df in splits.items():
         print(f"{split}: {len(df)} rows")

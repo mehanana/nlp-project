@@ -1,3 +1,8 @@
+# Character-level BiLSTM that classifies a single token as a valid name (0) or a misspelling (1).
+# Trains on data/processed/final, keeps the epoch with the best val F1, and writes test predictions,
+# runtime and two figures (probability histogram, per-letter importance heatmap).
+# Usage: python models/bilstm.py [--plots-only]
+
 import sys
 import time
 from pathlib import Path
@@ -14,6 +19,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from evaluation.metrics import METRICS_DIR, PRED_DIR, binary_metrics  
 from models.data import CharVocab, encode_batch, load_splits 
 
+# Hyperparameters
 SEED = 42
 EMBED_DIM = 32
 HIDDEN_DIM = 64
@@ -26,6 +32,7 @@ FIG_DIR = PROJECT_ROOT / "results/figures"
 
 
 class BiLSTM(nn.Module):
+    # Embedding -> one bidirectional LSTM layer -> linear layer giving one score per token
     def __init__(self, vocab_size):
         super().__init__()
         self.embed = nn.Embedding(vocab_size, EMBED_DIM, padding_idx=0)
@@ -65,6 +72,7 @@ def predict_probs(model, df, vocab, device):
 
 
 def train(splits, vocab, device):
+    # Train for EPOCHS epochs and return the model from the epoch with the best val F1
     torch.manual_seed(SEED)
     rng = np.random.default_rng(SEED)
     model = BiLSTM(len(vocab)).to(device)

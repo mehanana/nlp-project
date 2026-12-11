@@ -1,3 +1,8 @@
+# Makes misspelled versions of real names with one keyboard-style typo each
+# (delete, insert, substitute with a neighboring key, or swap two letters).
+# Reads the balanced splits in data/processed/v2 and writes data/processed/final.
+# The test set always gets name typos; train/val get them only if perturb.add_to_train_val is true.
+
 from pathlib import Path
 
 import numpy as np
@@ -12,16 +17,19 @@ KEYBOARD_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
 
 
 def read(path):
+    # keep_default_na=False so names like "Nan" or "Null" aren't read as missing
     return pd.read_csv(path, keep_default_na=False, na_values=[""])
 
 
 def keyboard_neighbors():
+    # Map each letter to the letters next to it on a QWERTY keyboard (including diagonals)
     pos = {c: (r, i) for r, row in enumerate(KEYBOARD_ROWS) for i, c in enumerate(row)}
     return {c: [d for d, (r2, i2) in pos.items() if d != c and abs(r - r2) <= 1 and abs(i - i2) <= 1]
             for c, (r, i) in pos.items()}
 
 
 def perturb_once(name, rng, nbrs):
+    # Apply one random typo at a random position; returns the new token and the edit type
     op = str(rng.choice(["delete", "insert", "substitute", "transpose"]))
     i = int(rng.integers(len(name)))
     if op == "delete":
@@ -32,11 +40,14 @@ def perturb_once(name, rng, nbrs):
         return name[:i] + c + name[i:], op
     if op == "substitute":
         return name[:i] + str(rng.choice(nbrs[name[i]])) + name[i + 1:], op
+    # Transpose: swap the letter at i with the next one
     i = min(i, len(name) - 2)
     return name[:i] + name[i + 1] + name[i] + name[i + 2:], op
 
 
 def make_misspelled(names, rng, nbrs, blocked, max_tries=10):
+    # One typo per name (names shorter than 3 letters are skipped); tries up to max_tries times
+    # to get a token that isn't already a real name, a Birkbeck token or an earlier typo
     rows = []
     for r in names.to_dict("records"):
         name = r["token"]
@@ -60,6 +71,7 @@ if __name__ == "__main__":
     rng = np.random.default_rng(seed)
     nbrs = keyboard_neighbors()
 
+    # Typos may not match any real name or Birkbeck token
     blocked = set(read(INTERIM / "names_clean.csv")["token"]) | set(read(INTERIM / "birkbeck_clean.csv")["token"])
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     print(f"Add misspelled names to train/val: {cfg['add_to_train_val']}")

@@ -1,3 +1,7 @@
+# Merges the cleaned Birkbeck misspellings and names into data/interim/combined.csv,
+# after dropping Birkbeck tokens that are also real names.
+# Run after load_birkbeck.py and load_names.py.
+
 from pathlib import Path
 
 import pandas as pd

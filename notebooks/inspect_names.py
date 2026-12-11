@@ -1,3 +1,7 @@
+# Exploratory check (not part of the pipeline): how many names survive different minimum-count
+# thresholds and the a-z filter, with and without unidecode, and how they spread across regions.
+# Needs the raw names data. Usage: python notebooks/inspect_names.py
+
 import pandas as pd
 import yaml  # pip install pyyaml
 from unidecode import unidecode  # pip install unidecode
