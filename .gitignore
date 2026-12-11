@@ -1,5 +1,7 @@
 data/raw/
 data/interim/
-data/processed/
+# Keep the final train/val/test splits in the repo so the models can run without the preprocessing steps
+data/processed/*
+!data/processed/final/
 .DS_Store
 __pycache__/

@@ -16,7 +16,9 @@ The misspelling is the positive class, so the **false positive rate (FPR)** is t
 
 Each name's country is mapped to one of 10 regions: Anglophone, W./N. Europe, Southern Europe, E. Europe / C. Asia, Latin America, MENA, South Asia, East Asia, Southeast Asia and Sub-Saharan Africa. The mapping is in [configs/preprocess.yaml](configs/preprocess.yaml).
 
-`data/` is gitignored. Download both datasets into the paths listed in [data/DATA_SOURCES.md](data/DATA_SOURCES.md):
+The final train, val and test splits are included in `data/processed/final/`, so you can run the models and evaluation right after cloning, without the preprocessing steps.
+
+To rebuild the splits from scratch, download both raw datasets into the paths listed in [data/DATA_SOURCES.md](data/DATA_SOURCES.md). The raw files are not in the repo, since the names file is about 226 MB:
 - `data/raw/birkbeck/birkbeck.dat`
 - `data/raw/names/forenames.csv` and `data/raw/names/country_codes.csv`
 
@@ -80,7 +82,10 @@ The rule-based model compares three dictionaries:
 ```bash
 python evaluation/metrics.py                                    # every file in results/predictions/
 python evaluation/metrics.py results/predictions/<model>.csv    # one file
+python evaluation/plots.py                                      # makes the report figures
 ```
+
+`evaluation/plots.py` saves two figures to `results/figures/`: `bilstm_run_comparison.png` (BiLSTM trained without and with misspelled names) and `fpr_by_region.png` (real names wrongly flagged by region for every model, with 95% Wilson intervals). The numbers behind the region figure are saved to `fpr_by_region.csv`.
 
 For each model, this prints and saves four tables to `results/metrics/`:
 - `<model>_overall.csv`: accuracy, precision, recall, F1 and FPR on the whole test set.
