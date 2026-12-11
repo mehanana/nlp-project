@@ -1,8 +1,10 @@
+# Loads the Kaggle forenames file, cleans it, maps countries to regions, and saves data/interim/names_clean.csv
 from pathlib import Path
 
 import pandas as pd
 
 
+# Read forenames.csv, drop rows with a missing name, country, or count, and lowercase the names
 def load_names(path):
     df = pd.read_csv(path, dtype=str, usecols=["forename", "country", "count"],
                      keep_default_na=False, na_values=[""])

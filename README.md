@@ -59,9 +59,13 @@ All models read `data/processed/final/` and write test predictions to `results/p
 |---|---|---|
 | Rule-based spellchecker | `python models/rule_based.py` | Edit-distance lookup with pyspellchecker. Runs three dictionaries (below). Slow: about 35 minutes on 8 cores. |
 | Character BiLSTM | `python models/bilstm.py` | Trains a character-level BiLSTM. `--plots-only` reuses the saved model in `results/models/bilstm.pt`. Also saves figures to `results/figures/`. |
-| CANINE-C / CANINE-S | `notebooks/canine_c_classifier.ipynb` | On the `canine-model` branch. |
+| CANINE-C / CANINE-S | `notebooks/canine_c_classifier.ipynb` | |
+
+The CANINE notebook runs in Google Colab with a GPU. Upload the three files from `data/processed/final/` to `MyDrive/nlp/final/`, or change `DATA_DIR` in the first code cell. Copy the prediction files it writes to `results/predictions/`.
 
 `models/bilstm.py` always writes `bilstm.csv`. The saved results use the names `bilstm_words_only` (trained without name typos) and `bilstm_aug` (trained with them).
+
+To reproduce both runs, run `python models/bilstm.py` and rename `bilstm.csv` to `bilstm_words_only.csv`. Then set `perturb.add_to_train_val: true` in `configs/preprocess.yaml`, rerun `python preprocessing/perturb.py` and `python models/bilstm.py`, and rename the new `bilstm.csv` to `bilstm_aug.csv`. Set the option back to `false` afterward.
 
 The rule-based model compares three dictionaries:
 
@@ -94,7 +98,8 @@ models/data.py             shared data loading and character encoding
 models/rule_based.py       rule-based spellchecker
 models/bilstm.py           character BiLSTM
 evaluation/metrics.py      metrics and per-region bias tables
-notebooks/                 exploratory data analysis
+notebooks/                 CANINE-C/CANINE-S notebook and exploratory analysis
+                           (inspect_names.py: checks how the count threshold and a-z filter affect the names list)
 results/predictions/       test-set predictions per model
 results/metrics/           metric tables per model
 results/figures/           figures

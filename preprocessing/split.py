@@ -1,3 +1,4 @@
+# Splits combined.csv into train/val/test by base word (no leakage) and saves data/interim/split.csv
 from pathlib import Path
 
 import numpy as np
@@ -8,6 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 INTERIM = PROJECT_ROOT / "data/interim"
 
 
+# Shuffle the ids and assign each one to test, val, or train using the fractions in fracs
 def split_ids(ids, fracs, rng):
     ids = np.array(sorted(ids))
     rng.shuffle(ids)

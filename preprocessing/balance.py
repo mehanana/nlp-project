@@ -1,3 +1,5 @@
+# Balances each split: train/val names are downsampled to match the misspellings, and the test set
+# gets 200 names per region plus 2,000 misspellings. Saves data/processed/v2/{train,val,test}.csv
 from pathlib import Path
 
 import pandas as pd
@@ -8,6 +10,7 @@ INTERIM = PROJECT_ROOT / "data/interim"
 OUT = PROJECT_ROOT / "data/processed/v2"
 
 
+# Sample n names, either at random ("natural") or with the same number from each region ("region_balanced")
 def sample_names(names, n, strategy, seed):
     if strategy == "natural":
         return names.sample(n=min(n, len(names)), random_state=seed)

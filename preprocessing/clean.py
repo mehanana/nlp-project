@@ -1,6 +1,9 @@
+# Cleaning functions for both datasets, used by load_birkbeck.py, load_names.py, and run_pipeline.py
 import pandas as pd
 from unidecode import unidecode
 
+# Filter Birkbeck misspellings: drop capitalized or multi-word base words, non a-z tokens,
+# single letters, and real-word errors (misspellings that are themselves correct words), then deduplicate
 def clean_birkbeck(rows):
     df = pd.DataFrame(rows)
     correct_words = set(df["base_id"])
@@ -20,11 +23,14 @@ def clean_birkbeck(rows):
     print(f"Final: {len(df)} rows")
     return df.drop(columns="base_capitalized")
 
+# Keep rows where mask is True and print how many were dropped and why
 def _drop(df, mask, name):
     print(f"Dropped {(~mask).sum()} ({name})")
     return df[mask]
 
 
+# Convert names to plain a-z, merge rows into one per name with its most common country,
+# keep names seen at least min_count times, and assign each name a region (label 0)
 def clean_names(df, regions, min_count=50):
     code_to_region = {c: r for r, codes in regions.items() for c in codes}
 
@@ -53,6 +59,8 @@ def clean_names(df, regions, min_count=50):
     print(f"Final: {len(names)} rows")
     return names[["token", "base_id", "label", "source", "country", "region", "count", "top_share"]]
 
+# Drop Birkbeck misspellings that are also valid names, so no token has both labels.
+# Optionally save the dropped tokens to overlap_path for inspection.
 def remove_name_overlap(bb, nm, overlap_path=None):
     overlap_mask = bb["token"].isin(nm["token"])
     print(f"Dropped {overlap_mask.sum()} (Birkbeck tokens that are names)")

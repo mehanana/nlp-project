@@ -1,6 +1,9 @@
+# Loads the Birkbeck spelling error corpus, cleans it, and saves data/interim/birkbeck_clean.csv
 from pathlib import Path
 
 
+# Parse birkbeck.dat: a "$word" line gives the correct spelling, and the lines after it are its misspellings.
+# Returns one dict per misspelling (label 1), keeping its correct word as base_id.
 def load_birkbeck(path):
     rows, correct, cap = [], None, False
     for line in Path(path).read_text(encoding="utf-8", errors="ignore").splitlines():
