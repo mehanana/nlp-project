@@ -40,7 +40,9 @@ pip install -r requirements.txt
 
 Run all commands from the repo root.
 
-### 1. Preprocessing
+### 1. Preprocessing (optional)
+
+You can skip this step: the final splits are already in `data/processed/final/`. It is only needed to rebuild them from the raw data.
 
 ```bash
 python preprocessing/load_birkbeck.py   # -> data/interim/birkbeck_clean.csv
@@ -104,7 +106,7 @@ models/rule_based.py       rule-based spellchecker
 models/bilstm.py           character BiLSTM
 evaluation/metrics.py      metrics and per-region bias tables
 notebooks/                 CANINE-C/CANINE-S notebook and exploratory analysis
-                           (inspect_names.py: checks how the count threshold and a-z filter affect the names list)
+                           (inspect_names.py: exploratory only, not needed to reproduce results; checks how the count threshold and a-z filter affect the names list)
 results/predictions/       test-set predictions per model
 results/metrics/           metric tables per model
 results/figures/           figures
