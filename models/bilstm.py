@@ -1,7 +1,9 @@
 # Character-level BiLSTM that classifies a single token as a valid name (0) or a misspelling (1).
 # Trains on data/processed/final, keeps the epoch with the best val F1, and writes test predictions,
 # runtime and two figures (probability histogram, per-letter importance heatmap).
-# Usage: python models/bilstm.py [--plots-only]
+# Usage: python models/bilstm.py                     (train, then predict and plot)
+#        python models/bilstm.py --plots-only <.pt> (skip training, reuse a saved model,
+#        e.g. results/models/bilstm_aug.pt or results/models/bilstm_words_only.pt)
 
 import sys
 import time
@@ -200,9 +202,13 @@ if __name__ == "__main__":
     # Vocab only from train so test doesn't leak in
     vocab = CharVocab(splits["train"]["token"])
     if "--plots-only" in sys.argv:
-        # Skip training and reuse the saved model
+        # Skip training and reuse a saved model: the path after --plots-only, or MODEL_PATH if none is given
+        i = sys.argv.index("--plots-only")
+        path = Path(sys.argv[i + 1]) if i + 1 < len(sys.argv) else MODEL_PATH
+        if not path.exists():
+            sys.exit(f"No saved model at {path}. Pass one, e.g. --plots-only results/models/bilstm_aug.pt")
         model = BiLSTM(len(vocab)).to(device)
-        model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
+        model.load_state_dict(torch.load(path, map_location=device))
     else:
         model = train(splits, vocab, device)
 

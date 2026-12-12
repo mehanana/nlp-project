@@ -62,7 +62,7 @@ All models read `data/processed/final/` and write test predictions to `results/p
 | Model | Command | Notes |
 |---|---|---|
 | Rule-based spellchecker | `python models/rule_based.py` | Edit-distance lookup with pyspellchecker. Runs three dictionaries (below). Slow: about 35 minutes on 8 cores. |
-| Character BiLSTM | `python models/bilstm.py` | Trains a character-level BiLSTM. `--plots-only` reuses the saved model in `results/models/bilstm.pt`. Also saves figures to `results/figures/`. |
+| Character BiLSTM | `python models/bilstm.py` | Trains a character-level BiLSTM. `--plots-only <model.pt>` skips training and reuses a saved model, e.g. `python models/bilstm.py --plots-only results/models/bilstm_aug.pt` (or `bilstm_words_only.pt`). Also saves figures to `results/figures/`. |
 | CANINE-C / CANINE-S | `notebooks/canine_c_classifier.ipynb` | |
 
 The CANINE notebook runs in Google Colab with a GPU. Upload the three files from `data/processed/final/` to `MyDrive/nlp/final/`, or change `DATA_DIR` in the first code cell. Copy the prediction files it writes to `results/predictions/`.
